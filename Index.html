@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TravelPak Local Assets | Explore the Beauty of Pakistan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <a class="logo" href="#">Travel<span>Pak</span></a>
+        <nav id="menu">
+            <a href="#destinations">Destinations</a>
+            <a href="#why">Why Us</a>
+            <a href="#how">How it Works</a>
+            <a href="#booking">Booking</a>
+        </nav>
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle light and dark mode" title="Switch Light / Dark Mode">Dark</button>
+        <a class="btn btn-gold" href="#booking">Plan My Trip →</a>
+        <button id="menuBtn" aria-label="Menu">☰</button>
+    </header>
+
+    <section class="hero">
+        <div class="hero-inner"><span class="eyebrow"
+                style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.25)">Pakistan •
+                Curated Trips</span>
+            <h1>Explore the Beauty<br>of <em>Pakistan</em></h1>
+            <p>Mountains, lakes, heritage and beaches — handpicked trips with local guides, honest prices and easy
+                booking.</p>
+            <div class="search-card">
+                <div class="field"><label>Search destination</label><input id="search"
+                        placeholder="Hunza, Skardu, Lahore..."></div>
+                <div class="field"><label>Sort by</label><select id="sort">
+                        <option value="featured">Featured</option>
+                        <option value="low">Price: Low to High</option>
+                        <option value="high">Price: High to Low</option>
+                        <option value="az">Name: A to Z</option>
+                        <option value="za">Name: Z to A</option>
+                        <option value="days">Shortest Trip</option>
+                    </select></div>
+                <div class="field"><label>Travellers</label><select id="quickPeople">
+                        <option>2</option>
+                        <option>1</option>
+                        <option>4</option>
+                        <option>6</option>
+                        <option>8</option>
+                    </select></div><button class="btn btn-pine"
+                    onclick="document.getElementById('destinations').scrollIntoView()">Search</button>
+            </div>
+            <div class="stats">
+                <div><b>12+ Destinations</b>Across Pakistan</div>
+                <div><b>★ 4.8 / 5</b>Traveller rating</div>
+                <div><b>5,000+ Travellers</b>Travelled with us</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="destinations">
+        <div class="wrap">
+            <div class="sec-head"><span class="eyebrow"><i></i> Destinations</span>
+                <h2>Where do you want to go next?</h2>
+                <p>Filter by vibe, search by name or province, and book in one tap.</p>
+            </div>
+            <div class="toolbar">
+                <button class="pill filter active" onclick="setGroup('all', this)">All</button>
+                <button class="pill filter" onclick="setGroup('northern', this)">🏔 Northern</button>
+                <button class="pill filter" onclick="setGroup('heritage', this)">🏛 Heritage</button>
+                <button class="pill filter" onclick="setGroup('coastal', this)">🏖 Coastal</button>
+                <button class="pill filter" onclick="setGroup('city', this)">🏙 City</button>
+            </div>
+            <p class="count" id="count"></p>
+            <div class="grid" id="cards"></div>
+            <div id="noResults" class="empty" hidden>
+                <h3>No destinations found 😔</h3>
+                <p>Try another search or reset filters.</p><br><button class="btn btn-pine"
+                    onclick="resetFilters()">Reset Filters</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="why" style="padding-top:0">
+        <div class="wrap">
+            <div class="sec-head"><span class="eyebrow"><i></i> Why TravelPak</span>
+                <h2>Travel made simple & safe</h2>
+            </div>
+            <div class="info-grid">
+                <div class="info"><span>🧭</span>
+                    <h3>Local Guides</h3>
+                    <p>Guides who actually live there — stories, food and hidden spots.</p>
+                </div>
+                <div class="info"><span>💰</span>
+                    <h3>Honest Prices</h3>
+                    <p>No hidden charges. What you see is what you pay.</p>
+                </div>
+                <div class="info"><span>🛡</span>
+                    <h3>Safe Travel</h3>
+                    <p>Verified transport, stays and 24/7 trip support.</p>
+                </div>
+                <div class="info"><span>⚡</span>
+                    <h3>Easy Booking</h3>
+                    <p>Pick a place, choose people, get instant estimate.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="how" style="padding-top:0">
+        <div class="wrap">
+            <div class="steps">
+                <div class="step"><b>01</b>
+                    <h3>Choose</h3>
+                    <p>Browse destinations and compare prices, duration and highlights.</p>
+                </div>
+                <div class="step"><b>02</b>
+                    <h3>Book</h3>
+                    <p>Fill the booking form and see your total instantly.</p>
+                </div>
+                <div class="step"><b>03</b>
+                    <h3>Travel</h3>
+                    <p>Pack your bags. We handle transport, stay and guide.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="booking">
+        <div class="book-grid">
+            <div><span class="eyebrow">Book Your Trip</span>
+                <h2>Plan your trip in 30 seconds</h2>
+                <p>Get an instant price estimate. This is a demo — nothing is sent yet.</p>
+                <ul class="checklist">
+                    <li>✓ Free cancellation up to 48 hours before</li>
+                    <li>✓ Karachi supplement only for non-Sindh trips</li>
+                    <li>✓ Group discounts on request</li>
+                </ul>
+            </div>
+            <form id="bookingForm">
+                <div class="field full"><label>Full Name</label><input id="fullName" required placeholder="Your name">
+                </div>
+                <div class="field"><label>Destination</label><select id="place"></select></div>
+                <div class="field"><label>Departure City</label><select id="city">
+                        <option>Karachi</option>
+                        <option>Lahore</option>
+                        <option>Islamabad</option>
+                        <option>Hyderabad</option>
+                        <option>Sukkur</option>
+                    </select></div>
+                <div class="field"><label>People</label><input id="people" type="number" min="1" value="2"></div>
+                <div class="field"><label>Travel Date</label><input type="date"></div>
+                <div id="total" class="full"></div><button class="btn btn-gold full" type="submit">Confirm Booking
+                    →</button>
+                <p id="confirmation" class="full" style="font-weight:700;color:var(--lake)"></p>
+            </form>
+        </div>
+    </section>
+
+    <dialog id="popup">
+        <p class="meta" id="popupMeta"></p>
+        <h3 id="popupTitle"></h3>
+        <p id="popupText"></p>
+        <ul id="popupList"></ul>
+        <div style="display:flex;gap:10px;margin-top:18px"><button class="btn btn-outline" id="closeButton"
+                style="flex:1">Close</button><button class="btn btn-pine" id="popupBook" style="flex:1">Book This
+                Trip</button></div>
+    </dialog>
+
+    <footer>
+        <h3 style="color:#fff">TravelPak — Explore Pakistan</h3>
+        <p>Get new trips & offers in your inbox.</p>
+        <form id="newsletter"><input type="email" required placeholder="Your email"><button
+                class="btn btn-gold">Subscribe</button></form>
+        <p id="newsletterMessage"></p>
+        <p style="font-size:.85rem;margin-top:14px">© 2026 TravelPak • Made with ❤️ in Pakistan</p>
+    </footer>
+<script src="script.js"></script>
+   
+</body>
+
+</html>
